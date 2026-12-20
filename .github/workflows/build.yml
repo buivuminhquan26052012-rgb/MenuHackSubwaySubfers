@@ -9,7 +9,8 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Setup Theos & SDK
         run: |
@@ -22,9 +23,10 @@ jobs:
 
       - name: Build
         run: |
+          cd SubwayModMenu
           make package FINALPACKAGE=1 THEOS_MAKE_PATH=$HOME/theos/makefiles
-          mkdir -p out
-          find .theos -name "*.dylib" -exec cp {} out/ \;
+          mkdir -p ../out
+          find .theos -name "*.dylib" -exec cp {} ../out/ \;
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
